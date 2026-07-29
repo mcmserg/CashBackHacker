@@ -1,7 +1,7 @@
 package ru.netology.service;
 
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.testng.annotations.Test;
+import static org.testng.Assert.assertEquals;
 
 public class CashbackHackServiceTest {
 
@@ -14,7 +14,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(expected, actual);
+        assertEquals(actual, expected);
     }
 
     @Test
@@ -24,7 +24,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(expected, actual);
+        assertEquals(actual, expected);
     }
 
     @Test
@@ -34,7 +34,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(expected, actual);
+        assertEquals(actual, expected);
     }
 
     @Test
@@ -44,7 +44,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(expected, actual);
+        assertEquals(actual, expected);
     }
 
     @Test
@@ -54,7 +54,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(expected, actual);
+        assertEquals(actual, expected);
     }
 
     @Test
@@ -64,7 +64,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(expected, actual);
+        assertEquals(actual, expected);
     }
 
     @Test
@@ -74,7 +74,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(expected, actual);
+        assertEquals(actual, expected);
     }
 
     @Test
@@ -84,16 +84,36 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(expected, actual);
+        assertEquals(actual, expected);
     }
 
     @Test
     public void shouldReturnCorrectRemainForVariousAmounts() {
-        assertEquals(500, service.remain(500));
-        assertEquals(400, service.remain(600));
-        assertEquals(100, service.remain(900));
-        assertEquals(900, service.remain(1100));
-        assertEquals(500, service.remain(1500));
-        assertEquals(1, service.remain(1999));
+        assertEquals(service.remain(500), 500);
+        assertEquals(service.remain(600), 400);
+        assertEquals(service.remain(900), 100);
+        assertEquals(service.remain(1100), 900);
+        assertEquals(service.remain(1500), 500);
+        assertEquals(service.remain(1999), 1);
+    }
+
+    @Test
+    public void shouldReturnBoundaryForAmountJustBelowBoundary() {
+        int amount = 998;
+        int expected = 2;
+
+        int actual = service.remain(amount);
+
+        assertEquals(actual, expected);
+    }
+
+    @Test
+    public void shouldReturnBoundaryMinusRemainderForAmountJustAboveBoundary() {
+        int amount = 1002;
+        int expected = 998;
+
+        int actual = service.remain(amount);
+
+        assertEquals(actual, expected);
     }
 }
