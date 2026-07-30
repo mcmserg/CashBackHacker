@@ -1,7 +1,7 @@
 package ru.netology.service;
 
-import org.testng.annotations.Test;
-import static org.testng.Assert.assertEquals;
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
 
 public class CashbackHackServiceTest {
 
@@ -14,7 +14,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -24,7 +24,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -34,7 +34,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -44,7 +44,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -54,7 +54,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -64,7 +64,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -74,7 +74,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -84,17 +84,17 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
     public void shouldReturnCorrectRemainForVariousAmounts() {
-        assertEquals(service.remain(500), 500);
-        assertEquals(service.remain(600), 400);
-        assertEquals(service.remain(900), 100);
-        assertEquals(service.remain(1100), 900);
-        assertEquals(service.remain(1500), 500);
-        assertEquals(service.remain(1999), 1);
+        assertEquals(500, service.remain(500));
+        assertEquals(400, service.remain(600));
+        assertEquals(100, service.remain(900));
+        assertEquals(900, service.remain(1100));
+        assertEquals(500, service.remain(1500));
+        assertEquals(1, service.remain(1999));
     }
 
     @Test
@@ -104,7 +104,7 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -114,6 +114,24 @@ public class CashbackHackServiceTest {
 
         int actual = service.remain(amount);
 
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
+
+//    @Test
+//    public void shouldReturnRemainderForAmountWithDifferentValues() {
+//        assertEquals(500, service.remain(1500));
+//        assertEquals(750, service.remain(1250));
+//        assertEquals(250, service.remain(1750));
+//        assertEquals(0, service.remain(2000));
+//    }
+    @Test
+    public void shouldReturnZeroWhenAmountIsMultipleOfBoundary() {
+        int amount = 1000;
+        int expected = 0; // Ожидаем 0, так как кэшбэк уже накоплен
+
+        int actual = service.remain(amount);
+
+        assertEquals(expected, actual);
+}
+
 }
