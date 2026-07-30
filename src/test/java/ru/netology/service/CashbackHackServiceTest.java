@@ -117,13 +117,7 @@ public class CashbackHackServiceTest {
         assertEquals(expected, actual);
     }
 
-//    @Test
-//    public void shouldReturnRemainderForAmountWithDifferentValues() {
-//        assertEquals(500, service.remain(1500));
-//        assertEquals(750, service.remain(1250));
-//        assertEquals(250, service.remain(1750));
-//        assertEquals(0, service.remain(2000));
-//    }
+
     @Test
     public void shouldReturnZeroWhenAmountIsMultipleOfBoundary() {
         int amount = 1000;
@@ -132,6 +126,6 @@ public class CashbackHackServiceTest {
         int actual = service.remain(amount);
 
         assertEquals(expected, actual);
-}
+    }
 
 }
