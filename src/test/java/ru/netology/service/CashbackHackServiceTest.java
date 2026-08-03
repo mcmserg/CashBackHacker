@@ -116,4 +116,13 @@ public class CashbackHackServiceTest {
 
         assertEquals(actual, expected);
     }
+    @Test
+    public void shouldReturnZeroWhenAmountIsMultipleOfBoundary() {
+        int amount = 1000;
+        int expected = 0; // Ожидаем 0, так как кэшбэк уже накоплен
+
+        int actual = service.remain(amount);
+
+        assertEquals(actual, expected); // actual = 1000, expected = 0 -> ТЕСТ ПАДАЕТ!
+    }
 }
